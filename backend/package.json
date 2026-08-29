@@ -1,0 +1,25 @@
+{
+  "name": "aws-service-picker-backend",
+  "version": "1.0.0",
+  "description": "Backend Lambda handlers and AI logic for AWS Service Picker",
+  "main": "src/handlers.js",
+  "scripts": {
+    "start": "node local-server.js",
+    "test": "node test/run-tests.js"
+  },
+  "keywords": [
+    "aws",
+    "bedrock",
+    "lambda",
+    "dynamodb"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.658.0",
+    "@aws-sdk/client-dynamodb": "^3.658.0",
+    "@aws-sdk/lib-dynamodb": "^3.658.0"
+  },
+  "devDependencies": {
+    "express": "^4.19.2"
+  }
+}

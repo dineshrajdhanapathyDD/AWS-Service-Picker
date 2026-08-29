@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# SAM / build artifacts
+.aws-sam/
+infra/.aws-sam/
+packaged.yaml
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+aws-credentials*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Playwright test output
+.playwright-mcp/
+
+# Misc
+*.tmp

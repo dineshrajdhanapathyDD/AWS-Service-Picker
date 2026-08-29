@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Service Picker — Describe your problem. Discover the right AWS services.</title>
+  <meta name="description" content="Describe what you want to build and get ranked AWS service recommendations with reasoning, alternatives, architecture, and an implementation checklist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-text">
+          <span class="brand-name">Service Picker</span>
+          <span class="brand-sub">for AWS</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-item active" data-view="home"><span class="nav-ico">◆</span> Home</button>
+        <button class="nav-item" data-view="picker"><span class="nav-ico">✦</span> Service Picker</button>
+        <button class="nav-item" data-view="results"><span class="nav-ico">▤</span> Results</button>
+        <button class="nav-item" data-view="projects"><span class="nav-ico">❏</span> My Projects</button>
+        <button class="nav-item" data-view="review"><span class="nav-ico">⚙</span> Architecture Review</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="engine-badge" id="engineBadge" title="Which engine produced the last result">
+          <span class="dot"></span><span id="engineText">ready</span>
+        </div>
+        <p class="muted small">Built for the AWS Summer Build Showcase.</p>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation">≡</button>
+        <div class="topbar-title" id="topbarTitle">Home</div>
+        <button class="btn ghost" id="newAnalysisBtn">+ New analysis</button>
+      </header>
+
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-tag">AI-powered · beginner friendly</div>
+          <h1>Describe your problem.<br /><span class="grad">Discover the right AWS services.</span></h1>
+          <p class="hero-lead">
+            Tell us what you want to build in plain language. We analyze the requirements and recommend
+            the right AWS services — with reasoning, alternatives, a simple architecture, and a build checklist.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary lg" id="heroStart">Start picking services</button>
+            <button class="btn outline lg" id="heroDemo">▶ Try Demo</button>
+          </div>
+
+          <div class="flow-strip" aria-hidden="true">
+            <span>Problem</span><i>→</i><span>Requirements</span><i>→</i><span>AWS Services</span><i>→</i>
+            <span>Reasoning</span><i>→</i><span>Architecture</span><i>→</i><span>Build Plan</span>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-ico">✦</div>
+            <h3>Ranked recommendations</h3>
+            <p>Only the services that matter, each scored by how well it fits your project.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-ico">❓</div>
+            <h3>"Why not?" answers</h3>
+            <p>Ask why a service was chosen over an alternative and get the honest tradeoff.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-ico">▤</div>
+            <h3>Simple architecture</h3>
+            <p>A clean diagram and a step-by-step checklist you can actually follow.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-ico">⚙</div>
+            <h3>Architecture review</h3>
+            <p>Describe an existing setup and get security, cost, and scaling feedback.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICE PICKER -->
+      <section class="view" id="view-picker">
+        <div class="panel">
+          <h2>Service Picker</h2>
+          <p class="muted">Describe what you want to build. Be as specific as you like — mention uploads, users, AI, scale, etc.</p>
+
+          <textarea id="problemInput" class="input-area" rows="5"
+            placeholder="e.g. I want to build an AI app where users upload images and receive AI-generated descriptions."></textarea>
+
+          <div class="row between wrap">
+            <div class="examples">
+              <span class="muted small">Try an example:</span>
+              <button class="chip" data-example="I want to build an AI app where users upload images and receive AI-generated descriptions.">Image → AI description</button>
+              <button class="chip" data-example="I want to build an app where students upload resumes and receive personalized career suggestions.">Resume → career tips</button>
+              <button class="chip" data-example="I want a scalable web app with user login, a product catalog, and order checkout.">E-commerce app</button>
+              <button class="chip" data-example="I want a real-time chat app that scales to many users and stores message history.">Real-time chat</button>
+            </div>
+          </div>
+
+          <div class="row gap">
+            <button class="btn primary" id="analyzeBtn">Analyze &amp; recommend</button>
+            <button class="btn outline" id="demoBtn">▶ Try Demo</button>
+            <label class="toggle" title="Use the offline rule-based engine instead of Bedrock">
+              <input type="checkbox" id="forceLocal" /> <span>Offline mode</span>
+            </label>
+          </div>
+          <div id="pickerError" class="alert error hidden"></div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="view" id="view-results">
+        <div id="resultsEmpty" class="empty-state">
+          <div class="empty-ico">▤</div>
+          <h3>No results yet</h3>
+          <p class="muted">Run an analysis from the Service Picker to see recommendations here.</p>
+          <button class="btn primary" data-go="picker">Go to Service Picker</button>
+        </div>
+
+        <div id="resultsContent" class="hidden">
+          <div class="results-head">
+            <div>
+              <h2 id="resultTitle">Recommended Services</h2>
+              <p class="muted" id="resultProblem"></p>
+            </div>
+            <div class="row gap">
+              <button class="btn outline" id="saveProjectBtn">❏ Save project</button>
+              <button class="btn ghost" id="reanalyzeBtn">↻ Re-analyze</button>
+            </div>
+          </div>
+
+          <div id="resultSummary" class="summary-card"></div>
+
+          <div class="results-cols">
+            <div class="col-main">
+              <h3 class="section-h">Recommended services</h3>
+              <div id="recList" class="rec-list"></div>
+
+              <h3 class="section-h">Architecture</h3>
+              <div class="arch-card">
+                <pre id="archAscii" class="arch-ascii"></pre>
+                <p class="muted" id="archDesc"></p>
+              </div>
+
+              <h3 class="section-h">Implementation checklist</h3>
+              <ol id="checklist" class="checklist"></ol>
+            </div>
+
+            <aside class="col-side">
+              <h3 class="section-h">Requirements detected</h3>
+              <div id="reqList" class="req-list"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY PROJECTS -->
+      <section class="view" id="view-projects">
+        <div class="panel">
+          <div class="row between">
+            <h2>My Projects</h2>
+            <button class="btn ghost" id="refreshProjects">↻ Refresh</button>
+          </div>
+          <p class="muted">Saved analyses. Click one to reopen it.</p>
+          <div id="projectsList" class="projects-list"></div>
+        </div>
+      </section>
+
+      <!-- ARCHITECTURE REVIEW -->
+      <section class="view" id="view-review">
+        <div class="panel">
+          <h2>Architecture Review</h2>
+          <p class="muted">Describe an existing AWS architecture. We'll flag unnecessary services, gaps, and security, scaling &amp; cost concerns.</p>
+          <textarea id="reviewInput" class="input-area" rows="5"
+            placeholder="e.g. We run a web API on two EC2 instances behind an ALB, using RDS MySQL. Users upload files that we store on the instances."></textarea>
+          <div class="row gap">
+            <button class="btn primary" id="reviewBtn">Review architecture</button>
+            <label class="toggle"><input type="checkbox" id="reviewForceLocal" /> <span>Offline mode</span></label>
+          </div>
+          <div id="reviewError" class="alert error hidden"></div>
+          <div id="reviewResults" class="hidden review-results"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Why Not modal -->
+  <div class="modal-overlay hidden" id="whyNotModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="whyNotTitle">Why not?</h3>
+        <button class="icon-btn" id="whyNotClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="whyNotBody">
+        <p class="muted">Ask why the chosen service beats an alternative.</p>
+        <label class="field-label">Alternative to compare</label>
+        <input type="text" id="whyNotAlt" class="text-input" placeholder="e.g. Amazon RDS" />
+        <button class="btn primary full" id="whyNotAsk">Explain the tradeoff</button>
+        <div id="whyNotAnswer" class="whynot-answer hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="loading-overlay hidden">
+    <div class="loader">
+      <div class="spinner"></div>
+      <p id="loadingText">Analyzing your problem…</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
